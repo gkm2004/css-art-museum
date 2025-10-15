@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minimal 2D CSS Sunset Cactus (No Extras)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; background: #eef6ff; }
+
+    .card {
+      width: 320px; height: 320px; position: relative; overflow: hidden;
+      border: 8px solid #cfe3f5; border-radius: 10px; background: #fff;
+    }
+
+    .sky {
+      position: absolute; inset: 0;
+      background: linear-gradient(#aee7ff, #eaf8ff); 
+      animation: skyFade 5s linear infinite; 
+    }
+    @keyframes skyFade {
+      0%   { background: linear-gradient(#7fb5ff, #b9d4ff); }     
+      100% { background: linear-gradient(#0f1a34, #1c2b4f); }     
+    }
+
+    .sun {
+      position: absolute; width: 54px; height: 54px; border-radius: 50%;
+      left: 200px; top: 24px; background: #ffd25e;
+      animation: sunDrop 5s ease-in infinite;
+    }
+    @keyframes sunDrop {
+      0%   { transform: translateY(0);background : linear-gradient(#c2c740, #debb0c); }
+      60%  { transform: translateY(150px); background : linear-gradient(#cfa80d, #b95725);}
+      100% { transform: translateY(170px);background : linear-gradient(#d08824, #debb0c); }
+    }
+
+    .sand {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+      background: #f2d7a1;
+    }
+
+    .cactus { position: absolute; left: 50%; bottom: 40%; width: 90px; height: 190px; transform: translateX(-50%); }
+    .body   { position: absolute; left: 50%; bottom: 0; width: 80px; height: 140px; transform: translateX(-50%); background: #3cb371; border-radius: 50px; }
+    .arm    { position: absolute; bottom: 50px; width: 40px; height: 80px; background: #3cb371; border-radius: 22px; }
+    .left   { left: 4px;  transform: rotate(-45deg); }
+    .right  { right: 4px; transform: rotate(45deg); }
+
+    .eyes { position: absolute; left: 50%; bottom: 92px; width: 40px; height: 12px; transform: translateX(-50%); display: flex; justify-content: space-between; align-items: center; opacity: 0; }
+    .eye  { width: 8px; height: 8px; background: #111; border-radius: 50%; }
+    .eyes { animation: eyesPop 5s linear infinite; }
+    @keyframes eyesPop {
+      0%, 64% { opacity: 0; }
+      66%,100% { opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card" aria-label="Minimal 2D sunset: sun drops, sky darkens, cactus eyes appear">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="sand" aria-hidden="true"></div>
+
+    <div class="cactus" role="img" aria-label="Cactus">
+      <div class="body"></div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="eyes" aria-hidden="true">
+        <div class="eye"></div>
+        <div class="eye"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
